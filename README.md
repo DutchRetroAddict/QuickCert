@@ -1,4 +1,11 @@
-# QuickCert v1.0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/png/quickcert-logo-horizontal-dark.png">
+    <img src="assets/png/quickcert-logo-horizontal-light.png" alt="QuickCert" width="440">
+  </picture>
+</p>
+
+<p align="center"><b>Certified in a snap</b> · v1.0</p>
 
 Trusted, local HTTPS names for the devices on your network, so the browser stops showing
 certificate warnings. Example: `https://192.168.1.100:8443/admin/` becomes
