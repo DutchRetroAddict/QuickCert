@@ -5,128 +5,145 @@
   </picture>
 </p>
 
-<p align="center"><b>Certified in a snap</b> · v1.0</p>
+<p align="center"><b>Certified in a snap</b> · v1.0 · for Windows 10 and 11</p>
 
-Trusted, local HTTPS names for the devices on your network, so the browser stops showing
-certificate warnings. Example: `https://192.168.1.100:8443/admin/` becomes
-`https://mydevice.home.arpa/admin/` with a padlock.
+<p align="center">
+  <a href="https://github.com/DutchRetroAddict/QuickCert/releases/latest"><b>Download QuickCert</b></a>
+</p>
+
+---
+
+You know the drill. You open the web page of your NAS, your router or your printer, and your
+browser throws a big red **"Your connection is not private"** at you. You click *Advanced*,
+then *Continue anyway*, every single time. Or the address is something like
+`https://192.168.1.100:8443` that nobody can remember.
+
+**QuickCert fixes that.** Give the device a proper name, click **Secure**, and from then on
+`https://mynas.home.arpa` opens it with a padlock and no warnings, in every browser on your PC.
 
 <p align="center">
   <img src="assets/screenshots/quickcert-window.png" alt="The QuickCert window: three sites with on/off switches, the editor, the activity log and the status bar" width="760">
 </p>
 
-© 2026 DutchRetroAddict
+## Getting started
 
-## Build
+1. **Download** `QuickCert-1.0-setup.exe` from the
+   [latest release](https://github.com/DutchRetroAddict/QuickCert/releases/latest) and install it.
+   Windows asks for administrator rights; QuickCert needs them to set things up.
+2. **Fill in the device's address**, the one you normally type, port included:
+   `https://192.168.1.100:8443`. Or press **Find devices** and pick it from the list.
+3. **Check the name** QuickCert suggests, or type your own, like `mynas.home.arpa`.
+4. **Press Secure.** That's it. The line under the fields shows exactly what you'll get, and the
+   list shows a green dot once it works.
 
-Double-click `build.bat`. It makes `out\QuickCert.exe` from source, each time with the latest
-stable versions:
+The first time, QuickCert offers to restart your open browsers so they pick up the change. Your
+tabs come back.
 
-1. **Go**: the newest stable release from go.dev, checked against its SHA-256 checksum. It's kept
-   in `%LOCALAPPDATA%\QuickCert-build`, not installed or added to PATH. Older versions there are removed.
-2. **csc**: compiles `QuickCertApp.exe`, the window host, with the C# compiler that is part of
-   Windows (.NET Framework 4). It runs the window under its own name and icon, so Task Manager and
-   the taskbar show **QuickCert**, not Windows PowerShell.
-3. **Caddy**: the newest stable release (no betas), compiled from its Go source into QuickCert.exe.
-4. **go-winres**: puts the icon, version info and the "run as administrator" manifest in the exe.
-5. **go build**: `main.go` + `QuickCert.ps1` + `QuickCertApp.exe` (embedded) + Caddy = one `QuickCert.exe`.
-6. **Inno Setup 7**: makes the installer, `out\QuickCert-1.0-setup.exe`. This step needs
-   [Inno Setup 7](https://jrsoftware.org/isdl.php) on the PC; without it the build still makes
-   `QuickCert.exe` and says the installer was skipped.
+## Good to know
 
-The build needs internet for steps 1, 3 and 4. `build.bat -Offline` rebuilds with what's already here.
-`out\BUILD-INFO.txt` lists the exact Go and Caddy versions and the exe's SHA-256.
+**It works on this PC only.** QuickCert makes *this* computer trust the device. Your phone, your
+tablet or another PC will still show the warning, because nothing changes on the device or the
+network itself. That's also why it's safe to try.
 
-## Install
+**Which name should I pick?** Anything ending in `.home.arpa` or `.internal`. Those are reserved
+for home networks, so they'll never clash with a real website. QuickCert tells you as you type
+whether a name is a good choice.
 
-Run `QuickCert-1.0-setup.exe`. It puts QuickCert in `C:\Program Files\DutchRetroAddict\QuickCert`
-with a Start menu entry (and, if you tick it, one on the desktop). Uninstall it from Windows'
-**Installed apps**: that first does the same as **Undo everything** (hosts entries, the proxy and
-its startup task, the trusted certificate, the browser policies), then removes
-`C:\ProgramData\QuickCert` and the logs.
+**Do I need to change anything on the device?** No. The device keeps working exactly as before,
+at its old address too.
 
-Without installing: `out\QuickCert.exe` is the whole program, so it can also run from any folder.
-Then use **Undo everything** before you delete it. Windows asks for administrator rights either
-way. Nothing is downloaded while it runs.
+**What does "Name port" mean?** It's the port of the *new* name, not of the device. Leave it at
+443 and the name needs no port at all. The device's own port goes in its address. QuickCert warns
+you if the two get mixed up.
 
-## Source files
+**Windows SmartScreen warns me.** QuickCert isn't code-signed (that costs money every year). Choose
+*More info* and *Run anyway*. The source is all here if you'd rather build it yourself.
+
+**Does it keep working after a restart?** Yes. QuickCert starts its proxy with Windows; you can
+switch that off under Settings (the gear).
+
+**How do I get rid of it?** Uninstall it like any other program. That first undoes everything
+QuickCert changed, so nothing is left behind. To undo the changes but keep QuickCert and your
+list of sites, use **Settings → Undo everything**.
+
+**Something went wrong.** QuickCert keeps a crash log in `%LOCALAPPDATA%\QuickCert\crash-logs`
+and offers to open it. It's handy to attach when you [open an issue](https://github.com/DutchRetroAddict/QuickCert/issues).
+
+## What QuickCert changes on your PC
+
+Nothing is hidden, and all of it is undone when you uninstall:
+
+- **The hosts file:** each name you add points to this PC.
+- **A small proxy:** [Caddy](https://caddyserver.com) runs in the background and passes each name
+  on to its device.
+- **A local certificate authority:** it makes the certificates, and Windows and your browsers
+  trust it. Firefox and its relatives (LibreWolf, Waterfox, Floorp, Zen) are told to trust it too.
+  Tor Browser and Mullvad Browser are left alone, as they should be.
+- **A startup task**, if you keep *Start with Windows* on.
+
+QuickCert never phones home and downloads nothing while it runs. Its data lives in
+`C:\ProgramData\QuickCert`, which only administrators can open, because the certificate
+authority's private key is in there.
+
+## For tinkerers: building it yourself
+
+Everything QuickCert is made of is in this repo, and one double-click builds it all:
+
+```
+build.bat
+```
+
+It fetches the latest stable Go (checked against its checksum, kept out of your PATH), compiles
+the latest stable Caddy from source, and puts it all in one `out\QuickCert.exe`. If
+[Inno Setup 7](https://jrsoftware.org/isdl.php) is installed, you also get the installer,
+`out\QuickCert-1.0-setup.exe`. `build.bat -Offline` rebuilds without checking for newer versions.
+`out\BUILD-INFO.txt` lists the exact versions and checksums.
+
+Want to change something? Most of QuickCert is one PowerShell script, `QuickCert.ps1`. Edit it,
+try it with `QuickCert-Preview.bat` (opens the window without changing anything), then run
+`build.bat`.
+
+<details>
+<summary><b>What's in the repo</b></summary>
 
 | File | What it is |
 |---|---|
-| `QuickCert.ps1` | The app: the window, the site list, hosts file, proxy, certificates. Embedded in the exe. |
-| `main.go` | The exe: with no arguments it opens the window; with Caddy arguments (`run`, `validate`, ...) it *is* Caddy. |
-| `host\QuickCertApp.cs` | The window host: runs `QuickCert.ps1` in a process named QuickCert, with the QuickCert icon. |
-| `installer\QuickCert.iss` | The installer (Inno Setup 7). Uninstalling runs `QuickCert.exe --uninstall`, which undoes everything. |
-| `installer\art\` | The installer's sidebar and seal, made by `assets\source\make_installer_art.py`. |
-| `installer\kit\` | The look of the TurboClad Installer Kit, copied in unchanged (see its README). |
-| `go.mod`, `go.sum` | The Go module. The build moves Caddy to its latest stable version and fills these in. |
-| `winres\winres.json` | The exe's icon (`assets\icon\quickcert.ico`), version info and administrator manifest. |
-| `assets\` | The logo and icon: SVG masters, PNGs, the .ico and the header logo. See `assets\README.md`. |
-| `build.ps1`, `build.bat` | The build. |
-| `QuickCert.bat` | Runs `QuickCert.ps1` straight from the source (asks for administrator rights; uses `out\QuickCert.exe` as the engine). |
-| `QuickCert-Preview.bat` | Opens the window from the source without administrator rights. Nothing is changed. |
-| `THIRD-PARTY-NOTICES.md` | Caddy, Go and go-winres, with their licenses. |
+| `QuickCert.ps1` | The app itself: the window, the site list, the hosts file, the proxy, the certificates. |
+| `main.go` | `QuickCert.exe`: opens the window, and with Caddy's arguments (`run`, `validate`, ...) it *is* Caddy. |
+| `host\QuickCertApp.cs` | Runs the window as its own program, so Task Manager and the taskbar say QuickCert. |
+| `installer\` | The installer (Inno Setup 7), its pictures, and the look of the TurboClad Installer Kit. |
+| `assets\` | The logo, the icon, the screenshot, and the scripts that make them. See `assets\README.md`. |
+| `build.bat`, `build.ps1` | The build. |
+| `QuickCert.bat` | Runs `QuickCert.ps1` straight from the source, for real (needs a build first). |
+| `QuickCert-Preview.bat` | Opens the window from the source without administrator rights. Changes nothing. |
+| `winres\winres.json` | The exe's icon, version info and administrator manifest. |
+| `go.mod`, `go.sum` | The Go module. The build keeps Caddy at its latest stable version. |
 
-To change the look or behaviour, edit `QuickCert.ps1` (try it with `QuickCert-Preview.bat`), then
-run `build.bat`.
+</details>
 
-## Using it
+<details>
+<summary><b>How it works under the hood</b></summary>
 
-- **Add a site:** type or paste the device's address, with its port if it has one
-  (`https://192.168.1.100:8443`; a path such as `/admin/` moves to *Open at* by itself), check the
-  suggested name, press **Secure**. That saves the site, applies everything and tests it in one go.
-  The line under the fields shows what you will get, like
-  `Opens https://mydevice.home.arpa/admin/ → 192.168.1.100:8443`.
-- **Name port** is the port of the new name, not of the device: keep it at 443 and the name needs
-  no port. QuickCert warns when the device's port ends up there by mistake.
-- **Find devices** scans the local network for devices that serve a web page and lists them above
-  the address; pick one to fill in the form.
-- **The list** shows each site's status (working, device not answering, off) and an on/off
-  switch. Off keeps the site in the list but takes its name out of use.
-- **Edit a site:** click it in the list, change it, press **Save and secure**. *Open in browser*
-  and *Remove site* are under that button.
-- **The status bar** shows the proxy, the certificate, the active names and autostart; click a
-  light for details. On the right it says what QuickCert is doing right now.
-- **Settings** (the gear): *Start with Windows*, and *Undo everything*. **About** (the i):
-  version, copyright and credits.
+- `QuickCert.exe` copies itself to `C:\ProgramData\QuickCert\caddy.exe`, which runs as the proxy.
+  The "QuickCert Proxy" task starts it at boot, as SYSTEM.
+- Each name gets a line in the hosts file pointing to `127.0.0.1`, and a site in Caddy's
+  configuration that forwards it to the device (`tls internal`, `reverse_proxy`).
+- Caddy's own certificate authority signs a certificate for each name. Its root goes into Windows'
+  trusted root store; Firefox-based browsers get the `ImportEnterpriseRoots` policy, in the
+  registry and in `distribution\policies.json`.
+- Open browsers are closed the way Windows Update closes apps (Restart Manager), so they save
+  their tabs, and reopened as your normal user with those tabs restored.
+- The site list is in `sites.json`, the settings in `settings.json`, both in
+  `C:\ProgramData\QuickCert`. Every start writes its steps to `%LOCALAPPDATA%\QuickCert\startup.log`.
 
-## How it works
-
-Everything happens on this PC; nothing changes on the devices themselves.
-
-- A hosts-file entry points each name at this PC (127.0.0.1).
-- QuickCert.exe copies itself to `C:\ProgramData\QuickCert\caddy.exe` and runs as the proxy
-  (Caddy), forwarding each name to its device.
-- Caddy's local certificate authority signs a certificate for each name.
-- That authority is added to Windows' trusted root store, so every browser trusts it: Chrome, Edge,
-  Brave, Opera and Vivaldi through Windows; Firefox, LibreWolf, Waterfox, Floorp and Zen through
-  their certificate policy (`ImportEnterpriseRoots`), which QuickCert sets.
-- Browsers that are open only see this after a restart, so QuickCert offers to close and reopen
-  them. They are closed the way Windows Update closes apps, so each saves its tabs, and they come
-  back as your normal user (not as administrator) with those tabs restored. This is only asked
-  the first time the authority is trusted. Tor Browser and Mullvad Browser are left alone.
-
-`C:\ProgramData\QuickCert` can only be opened by SYSTEM and Administrators, because it holds the
-authority's private key and the engine that runs as SYSTEM. **Undo everything** removes the hosts
-entries, the proxy, the autostart task and the trusted certificate; the site list is kept.
-Settings are in `sites.json` and `settings.json` in that folder.
-
-If something goes wrong, QuickCert writes a crash log to `%LOCALAPPDATA%\QuickCert\crash-logs`
-(the newest 20 are kept) and offers to open it. It holds the error, where it happened, the
-Windows and PowerShell versions, and the last lines of the activity log. Every start also writes
-its steps to `%LOCALAPPDATA%\QuickCert\startup.log`, so a start that hangs shows where.
-
-## Look
-
-Navy and red house style: a navy header with a red line under it, holding the logo, the tagline,
-the overall status and the Settings / About buttons. Below it two equal panels (sites and
-editor) whose main buttons sit on one line, the activity log, and the status bar. Icons come from
-the Windows icon font (Segoe MDL2 Assets).
+</details>
 
 ## License
 
-QuickCert is open source under the [Apache License 2.0](LICENSE): use it, change it and share it,
-also commercially, as long as the copyright and license notices stay with it. The QuickCert name
-and logo are not part of that: a changed version needs a name and logo of its own. The Chakra Petch
-font in `assets/fonts` keeps its own SIL Open Font License. Details in [NOTICE](NOTICE) and
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+QuickCert is free and open source under the [Apache License 2.0](LICENSE): use it, change it and
+share it, also commercially, as long as the copyright and license notices stay with it. The
+QuickCert name and logo aren't included in that, so a changed version needs a name and logo of
+its own. The Chakra Petch font in `assets/fonts` keeps its own SIL Open Font License. Details in
+[NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Made by **DutchRetroAddict** · © 2026 · with [Caddy](https://caddyserver.com) doing the heavy lifting.
