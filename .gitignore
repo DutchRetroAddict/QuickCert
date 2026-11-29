@@ -1,0 +1,4 @@
+out/
+rsrc_windows_*.syso
+host/QuickCertApp.exe
+installer/kit/look/gen/
