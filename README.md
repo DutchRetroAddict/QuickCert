@@ -11,6 +11,10 @@ Trusted, local HTTPS names for the devices on your network, so the browser stops
 certificate warnings. Example: `https://192.168.1.100:8443/admin/` becomes
 `https://mydevice.home.arpa/admin/` with a padlock.
 
+<p align="center">
+  <img src="assets/screenshots/quickcert-window.png" alt="The QuickCert window: three sites with on/off switches, the editor, the activity log and the status bar" width="760">
+</p>
+
 © 2026 DutchRetroAddict
 
 ## Build

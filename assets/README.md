@@ -14,8 +14,10 @@ outline.
 | `png\` | The same as PNG with a transparent background (logos 1200 wide, seals 512 high). |
 | `icon\` | The app icon: `quickcert.ico` (16 to 256 px) and each size as PNG. |
 | `header\` | `quickcert-header.png`, the logo in the app window's header. |
+| `screenshots\` | `quickcert-window.png`, the window with example sites (for the README). |
+| `social\` | `quickcert-social-preview.png` (1280 x 640), the picture GitHub shows when the repo is shared. |
 | `fonts\` | Chakra Petch Bold Italic and its licence (SIL Open Font License 1.1). |
-| `source\` | `make_assets.py` (writes the SVGs) and `render.mjs` (writes the PNGs and the .ico); `make_installer_art.py` (the installer's sidebar and seal in `installer\art`, on `installer-sidebar-base.png`). |
+| `source\` | `make_assets.py` (writes the SVGs) and `render.mjs` (writes the PNGs and the .ico); `make_installer_art.py` (the installer's sidebar and seal in `installer\art`, on `installer-sidebar-base.png`); `make_social_preview.py` (the social preview). |
 
 | Asset | Dark backgrounds | Light backgrounds |
 |---|---|---|
