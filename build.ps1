@@ -155,6 +155,8 @@ try {
 
     Set-Content -Path (Join-Path $Out 'BUILD-INFO.txt') -Value $info -Encoding UTF8
     Copy-Item (Join-Path $Here 'THIRD-PARTY-NOTICES.md') $Out -Force
+    Copy-Item (Join-Path $Here 'LICENSE') (Join-Path $Out 'LICENSE.txt') -Force
+    Copy-Item (Join-Path $Here 'NOTICE') (Join-Path $Out 'NOTICE.txt') -Force
 
     Write-Step 'Done'
     $info | ForEach-Object { Write-Info $_ }

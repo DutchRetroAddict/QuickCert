@@ -77,6 +77,8 @@ Name: "desktopicon"; Description: "Put {#AppName} on the desktop"; Flags: unchec
 Source: "{#Root}\out\{#ExeName}"; DestDir: "{app}"; Flags: ignoreversion solidbreak
 Source: "{#Root}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "{#Root}\NOTICE"; DestDir: "{app}"; DestName: "NOTICE.txt"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#ExeName}"; Comment: "Trusted HTTPS names for the devices on your network"

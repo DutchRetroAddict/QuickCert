@@ -1,0 +1,14 @@
+QuickCert
+Copyright 2026 DutchRetroAddict
+
+QuickCert is licensed under the Apache License, Version 2.0 (see LICENSE), except:
+
+- assets/fonts: the Chakra Petch typeface, under the SIL Open Font License 1.1 (assets/fonts/OFL.txt)
+
+The QuickCert name and logo are the marks of DutchRetroAddict. As section 6 of the license says,
+it does not grant permission to use them: a changed version of QuickCert needs a name and logo of
+its own.
+
+QuickCert.exe includes Caddy (https://caddyserver.com), Copyright 2015 Matthew Holt and The Caddy
+Authors, under the Apache License, Version 2.0, and the Go runtime under its BSD license. See
+THIRD-PARTY-NOTICES.md.

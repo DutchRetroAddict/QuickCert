@@ -122,3 +122,11 @@ Navy and red house style: a navy header with a red line under it, holding the lo
 the overall status and the Settings / About buttons. Below it two equal panels (sites and
 editor) whose main buttons sit on one line, the activity log, and the status bar. Icons come from
 the Windows icon font (Segoe MDL2 Assets).
+
+## License
+
+QuickCert is open source under the [Apache License 2.0](LICENSE): use it, change it and share it,
+also commercially, as long as the copyright and license notices stay with it. The QuickCert name
+and logo are not part of that: a changed version needs a name and logo of its own. The Chakra Petch
+font in `assets/fonts` keeps its own SIL Open Font License. Details in [NOTICE](NOTICE) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
